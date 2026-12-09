@@ -6,9 +6,15 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 - Nothing yet.
 
+## 0.1.1, 9 December 2026
+
+First version submitted to the Plugin Hub ([runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)), with everything listed under 0.1.0.
+
+- Set the Plugin Hub build type, so the Hub can build the plugin. No change for players.
+
 ## 0.1.0, 9 December 2026
 
-First Plugin Hub submission ([runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)).
+Never shipped: the Plugin Hub build failed because the build type was missing. Fixed in 0.1.1.
 
 - Green `+N` and red `-N` badges on seed vault slots for spare and missing seeds.
 - A "Below keep" list of every seed under its keep amount while the vault is open.
