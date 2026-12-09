@@ -48,6 +48,22 @@ These came from the original design work. The specs and plans themselves were no
 
 The config group is `seedvaultkeeper`. The plugin was renamed from a placeholder name before it was published, so no migration was written for that. Once the plugin is on the Plugin Hub, never rename the group or a key without a migration, because players would lose their saved keep amounts and vault snapshot.
 
+## Releases
+
+The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. That pin lives in `plugins/seed-vault-keeper` in the `salamaki-hc/plugin-hub` fork, cloned at `../plugin-hub` on the `seed-vault-keeper` branch (the first submission was [runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)). The file holds `repository=https://github.com/salamaki-hc/seed-vault-keeper.git` and `commit=<full hash>`.
+
+- There is no `version=` in `runelite-plugin.properties` and none in `build.gradle`. The Hub then uses the commit as the version.
+- Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. `v0.1.0` is on `a9b157f`, the first submission.
+- [CHANGELOG.md](CHANGELOG.md) records what changed in each release. Add player-facing changes under "Unreleased" as they land.
+- Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.
+
+To release:
+
+1. Move the "Unreleased" notes in `CHANGELOG.md` under a new version heading with the date. Commit and push `main`.
+2. Tag that commit with `git tag -a vX.Y.Z -m "..."` and run `git push origin vX.Y.Z`.
+3. In `../plugin-hub`, set `commit=` to the new full hash. Commit and push the `seed-vault-keeper` branch. While the first PR is open this updates it. After it merges, each update is a new PR from a fresh branch off `upstream/master`.
+4. Put the version's changelog notes in that PR's description.
+
 ## Testing
 
 - Run `./gradlew build` with `JAVA_HOME=$(/usr/libexec/java_home -v 21)`.
