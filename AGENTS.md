@@ -1,0 +1,56 @@
+# Seed Vault Keeper: agent notes
+
+This file is ours: keep it current as the project changes.
+
+[RUNELITE_GUIDELINES.md](RUNELITE_GUIDELINES.md) holds the RuneLite plugin template's own agent guidelines, copied verbatim. Follow them, but never edit that file. If upstream changes, replace it whole with the new upstream copy.
+
+The workspace rules in `../AGENTS.md` (git account, no `gh`) also apply.
+
+## What the plugin does
+
+A RuneLite Plugin Hub plugin that keeps a stockpile of seeds in the seed vault for Farming Guild contracts, and shows what is spare. It only suggests and highlights. It never clicks, withdraws or moves anything.
+
+- While the vault is open, each slot gets a green `+N` (spare, can go to the bank) or a red `-N` (short of the keep amount).
+- A "Below keep" overlay lists every tracked item under its keep amount, including items with 0 in the vault, which have no slot to badge.
+- A side panel lists every tracked item by group, with its vault count, keep amount and mode, plus Easy, Medium and Hard contract tier checkboxes.
+
+## Code map
+
+All under `src/main/java/com/salamaki/seedvaultkeeper/`.
+
+- `TrackedItem`: the table of tracked seeds, with item IDs (seed and sapling), planting level, seeds per planting, contract tiers, default mode and group. Defaults are worked out from the ticked tiers in `defaultKeep(Set<ContractTier>)` and `defaultSetting(...)`.
+- `KeepSettings`: parses and formats the keep-amounts text (`name = keep`, or `name = contract keep` for the Vault mode). This text is the single source of truth for keep amounts and modes.
+- `WithdrawalCalculator`: pure logic, from vault quantities, settings and Farming level to a `WithdrawalPlan` (badges and shortfalls). It has no client dependency, so it is unit tested directly.
+- `SeedVaultSlotOverlay` draws the badges, `BelowKeepOverlay` the list, and `SeedVaultKeeperPanel` the side panel.
+- `VaultSnapshot` encodes the last-seen vault as `id:qty,...` for saving per RuneScape account.
+- `SeedVaultKeeperPlugin` wires it all up: it reads the vault container, saves the snapshot, recomputes the plan and pushes it to the panel.
+
+## Design decisions
+
+These came from the original design work. The specs and plans themselves were not kept in the repo.
+
+- **The vault is the contract reserve.** Open-world patches are farmed from seeds in the bank. Everything in the vault above the keep amount is spare, and is worked out again every time the vault opens, since seed packs refill it. The plugin does not track the bank.
+- **Modes:** `To bank` (`ItemMode.WITHDRAWABLE`) offers spares. `Vault` (`ItemMode.CONTRACT_ONLY`, the `contract` keyword in the text) never offers spares, but still warns when short.
+- **Above the player's level:** an item still builds its reserve and shows `-N` when short, but is never offered to the bank until the player's real (unboosted) Farming level can plant it.
+- **Seeds and saplings count together.** One seed or one sapling is one planting, so an item's vault quantity is the sum of all its IDs. Spare badges split N across the slots that exist, seed slot first, so the total never goes below keep.
+- **Default keep formula, by ticked contract tiers:**
+  - 15 plantings for an item in one ticked tier, plus 5 for each extra ticked tier it appears in.
+  - An item only in Easy keeps 10 while Medium or Hard is also ticked, and 15 when Easy is the highest ticked tier.
+  - An item in no ticked tier goes to the bank with a keep of 0.
+  - Then multiply by seeds per planting (3 for allotments and snape grass).
+- **No per-item exceptions.** Ranarr was once fixed at 5 and Limpwurt at 20. Both now follow the formula, because a safe stockpile matters more than planting a few seeds early.
+- **Contract tier checkboxes** live in the side panel, not on the RuneLite settings page, so that a change can show a warning first. Changing a tier rebuilds the whole keep-amounts text from the formula and clears hand edits, after a Yes/No warning. They are stored as hidden config items.
+- **No other plugin is needed.** The vault is remembered per RuneScape account (RS profile config: `vault`, `vaultSeenAt`, `farmingLevel`), so the panel works from anywhere once the vault has been opened once. Seed Vault Memory is not a dependency.
+- **Display choices:** a red outline on short slots was removed, because the `-N` badge says it better. The single badge toggle was split into "Show spare badges" and "Show missing badges".
+- **Icons are original pixel art:** a terracotta pot with a red flower. The 16×16 sidebar icon is in `src/main/resources/`. The Hub `icon.png` is that same icon scaled up 3× with nearest neighbour to 48×48, then centred in 48×72. Only the README screenshots in `docs/images/` come from the game.
+
+## Config compatibility
+
+The config group is `seedvaultkeeper`. The plugin was renamed from a placeholder name before it was published, so no migration was written for that. Once the plugin is on the Plugin Hub, never rename the group or a key without a migration, because players would lose their saved keep amounts and vault snapshot.
+
+## Testing
+
+- Run `./gradlew build` with `JAVA_HOME=$(/usr/libexec/java_home -v 21)`.
+- Only the user can test in game. Never drive RuneScape with screen or input tools.
+- Debug runs use JBR 17 with enhanced class redefinition through the IntelliJ "RuneLite (hot swap)" run configuration, which launches `SeedVaultKeeperPluginTest`.
+- After a hot swap, turn the plugin off and on. Static, field, constructor, config interface and resource changes need a full restart.
