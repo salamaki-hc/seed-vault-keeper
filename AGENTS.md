@@ -52,8 +52,9 @@ The config group is `seedvaultkeeper`. The plugin was renamed from a placeholder
 
 The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. That pin lives in `plugins/seed-vault-keeper` in the `salamaki-hc/plugin-hub` fork, cloned at `../plugin-hub` on the `seed-vault-keeper` branch (the first submission was [runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)). The file holds `repository=https://github.com/salamaki-hc/seed-vault-keeper.git` and `commit=<full hash>`.
 
+- `runelite-plugin.properties` must have `build=standard`, or the Hub build fails with `"build" must be set`. Standard mode replaces our `build.gradle` and `settings.gradle` with the Hub's own, so any change to those files has no effect on the Hub build.
 - There is no `version=` in `runelite-plugin.properties` and none in `build.gradle`. The Hub then uses the commit as the version.
-- Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. `v0.1.0` is on `a9b157f`, the first submission.
+- Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. `v0.1.0` marks the first submission. A changelog entry never names its own commit hash, since adding the hash would change the commit.
 - [CHANGELOG.md](CHANGELOG.md) records what changed in each release. Add player-facing changes under "Unreleased" as they land.
 - Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.
 
