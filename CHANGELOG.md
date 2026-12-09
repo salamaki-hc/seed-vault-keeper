@@ -8,7 +8,7 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 ## 0.1.1, 9 December 2026
 
-First version submitted to the Plugin Hub ([runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)), with everything listed under 0.1.0.
+First release on the Plugin Hub ([runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139), merged 10 December 2026), with everything listed under 0.1.0.
 
 - Set the Plugin Hub build type, so the Hub can build the plugin. No change for players.
 

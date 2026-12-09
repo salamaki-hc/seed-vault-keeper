@@ -50,11 +50,11 @@ The config group is `seedvaultkeeper`. The plugin was renamed from a placeholder
 
 ## Releases
 
-The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. That pin lives in `plugins/seed-vault-keeper` in the `salamaki-hc/plugin-hub` fork, cloned at `../plugin-hub` on the `seed-vault-keeper` branch (the first submission was [runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139)). The file holds `repository=https://github.com/salamaki-hc/seed-vault-keeper.git` and `commit=<full hash>`.
+The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. That pin lives in `plugins/seed-vault-keeper` on `runelite/plugin-hub` master. Changes to it go through PRs from the `salamaki-hc/plugin-hub` fork, cloned at `../plugin-hub` with `upstream` set to `runelite/plugin-hub`. The plugin was added in [runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139), merged on 10 December 2026. The file holds `repository=https://github.com/salamaki-hc/seed-vault-keeper.git` and `commit=<full hash>`.
 
 - `runelite-plugin.properties` must have `build=standard`, or the Hub build fails with `"build" must be set`. Standard mode replaces our `build.gradle` and `settings.gradle` with the Hub's own, so any change to those files has no effect on the Hub build.
 - There is no `version=` in `runelite-plugin.properties` and none in `build.gradle`. The Hub then uses the commit as the version.
-- Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. Never move or reuse a tag, even for a release the Hub rejected: cut the next patch version instead. `v0.1.0` failed the Hub build and was never shipped, so `v0.1.1` is the first version submitted to the Hub. A changelog entry never names its own commit hash, since adding the hash would change the commit.
+- Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. Never move or reuse a tag, even for a release the Hub rejected: cut the next patch version instead. `v0.1.0` failed the Hub build and was never shipped, so `v0.1.1` is the first version released on the Hub. A changelog entry never names its own commit hash, since adding the hash would change the commit.
 - [CHANGELOG.md](CHANGELOG.md) records what changed in each release. Add player-facing changes under "Unreleased" as they land.
 - Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.
 
@@ -62,7 +62,7 @@ To release:
 
 1. Move the "Unreleased" notes in `CHANGELOG.md` under a new version heading with the date. Commit and push `main`.
 2. Tag that commit with `git tag -a vX.Y.Z -m "..."` and run `git push origin vX.Y.Z`.
-3. In `../plugin-hub`, set `commit=` to the new full hash. Commit and push the `seed-vault-keeper` branch. While the first PR is open this updates it. After it merges, each update is a new PR from a fresh branch off `upstream/master`.
+3. In `../plugin-hub`, run `git fetch upstream` and create a fresh branch off `upstream/master`, for example `seed-vault-keeper-vX.Y.Z`. Set `commit=` in `plugins/seed-vault-keeper` to the new full hash, commit, push the branch and open a PR against `runelite/plugin-hub`. If CI fails or a reviewer asks for changes, release the fix as the next patch version and push the new pin to the same PR.
 4. Put the version's changelog notes in that PR's description.
 
 ## Testing
