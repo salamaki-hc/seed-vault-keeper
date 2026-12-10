@@ -4,7 +4,7 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 ## Unreleased
 
-- Nothing yet.
+- A seed whose keep amount you changed shows a reset arrow next to it in the side panel, which puts back the default keep for the contracts you do without touching your other changes.
 
 ## 0.1.2, 10 December 2026
 

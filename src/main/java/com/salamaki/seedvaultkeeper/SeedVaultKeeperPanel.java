@@ -10,6 +10,7 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.Date;
@@ -21,6 +22,7 @@ import javax.inject.Inject;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
@@ -35,6 +37,7 @@ import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
+import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.SwingUtil;
 
 /** Sidebar panel: one row per tracked item with its keep amount, mode and current result. */
@@ -45,6 +48,15 @@ class SeedVaultKeeperPanel extends PluginPanel
 	private static final Color MUTED = ColorScheme.LIGHT_GRAY_COLOR.darker();
 	private static final String TO_BANK = "To bank";
 	private static final String VAULT_ONLY = "Vault";
+	private static final ImageIcon RESET_ICON;
+	private static final ImageIcon RESET_HOVER_ICON;
+
+	static
+	{
+		BufferedImage reset = ImageUtil.loadImageResource(SeedVaultKeeperPanel.class, "reset.png");
+		RESET_ICON = new ImageIcon(ImageUtil.fillImage(reset, ColorScheme.LIGHT_GRAY_COLOR));
+		RESET_HOVER_ICON = new ImageIcon(ImageUtil.fillImage(reset, Color.WHITE));
+	}
 
 	private final SeedVaultKeeperPlugin plugin;
 	private final ItemManager itemManager;
@@ -134,6 +146,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 		takeLabel.setText(seen ? toTake + " to take out" : "");
 		belowLabel.setText(seen ? plan.getShortfalls().size() + " below keep" : "");
 
+		Set<ContractTier> ticked = plugin.tickedTiers();
 		updating = true;
 		try
 		{
@@ -142,7 +155,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 				WithdrawalPlan.ItemStatus status = plan.getStatusByItem().get(entry.getKey());
 				if (status != null)
 				{
-					entry.getValue().show(status, vault, seen);
+					entry.getValue().show(status, vault, seen, entry.getKey().defaultKeep(ticked));
 				}
 			}
 		}
@@ -315,6 +328,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 		private final JLabel result = small(Color.WHITE);
 		private final JTextField keep = new JTextField(4);
 		private final JButton mode = new JButton();
+		private final JButton resetKeep = new JButton(RESET_ICON);
 		private ItemMode shownMode;
 		private int shownKeep = -1;
 		private int iconId = -1;
@@ -365,11 +379,27 @@ class SeedVaultKeeperPanel extends PluginPanel
 			mode.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 			mode.addActionListener(e -> toggleMode());
 
+			// Same height as the keep field, so showing the button never changes the row's height.
+			resetKeep.setPreferredSize(new Dimension(16, 18));
+			resetKeep.setRolloverIcon(RESET_HOVER_ICON);
+			resetKeep.setFocusPainted(false);
+			SwingUtil.removeButtonDecorations(resetKeep);
+			resetKeep.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+			resetKeep.setVisible(false);
+			resetKeep.addActionListener(e ->
+			{
+				if (!updating)
+				{
+					plugin.resetKeep(item);
+				}
+			});
+
 			JLabel keepLabel = small(MUTED);
 			keepLabel.setText("keep");
 
 			JPanel controls = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
 			controls.setOpaque(false);
+			controls.add(resetKeep);
 			controls.add(keepLabel);
 			controls.add(keep);
 			controls.add(mode);
@@ -386,7 +416,13 @@ class SeedVaultKeeperPanel extends PluginPanel
 
 			add(top, BorderLayout.CENTER);
 			add(controls, BorderLayout.SOUTH);
-			setMaximumSize(new Dimension(Integer.MAX_VALUE, getPreferredSize().height));
+		}
+
+		@Override
+		public Dimension getMaximumSize()
+		{
+			// Worked out live: a fixed maximum taken when the row was built goes stale if a control's size changes.
+			return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
 		}
 
 		private void commitKeep()
@@ -432,7 +468,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 				: "Spares above the keep amount go to the bank. Click to keep this item for contracts only.");
 		}
 
-		void show(WithdrawalPlan.ItemStatus status, Map<Integer, Integer> vault, boolean seen)
+		void show(WithdrawalPlan.ItemStatus status, Map<Integer, Integer> vault, boolean seen, int defaultKeep)
 		{
 			int wantedIcon = item.getSaplingId() != -1 && vault.getOrDefault(item.getSaplingId(), 0) > 0
 				? item.getSaplingId() : item.getSeedId();
@@ -476,6 +512,13 @@ class SeedVaultKeeperPanel extends PluginPanel
 			{
 				paintMode(status.getMode());
 			}
+
+			boolean edited = status.getKeep() != defaultKeep;
+			if (edited)
+			{
+				resetKeep.setToolTipText("Reset the keep amount to " + defaultKeep + ", the default for the contracts you do.");
+			}
+			resetKeep.setVisible(edited);
 		}
 	}
 }

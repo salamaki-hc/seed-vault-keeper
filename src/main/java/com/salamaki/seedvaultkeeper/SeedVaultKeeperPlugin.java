@@ -162,6 +162,14 @@ public class SeedVaultKeeperPlugin extends Plugin
 		configManager.setConfiguration(SeedVaultKeeperConfig.GROUP, SeedVaultKeeperConfig.KEEP_AMOUNTS, KeepSettings.format(edited));
 	}
 
+	/** Called by a side panel row's reset button: puts back one item's default keep and leaves its mode alone. */
+	void resetKeep(TrackedItem item)
+	{
+		Set<ContractTier> ticked = tickedTiers();
+		ItemMode mode = KeepSettings.parse(config.keepAmounts(), ticked).get(item).getMode();
+		updateSetting(item, new ItemSetting(mode, item.defaultKeep(ticked)));
+	}
+
 	/** Called by the side panel's reset button: restores the defaults for the ticked contract tiers. */
 	void resetSettings()
 	{

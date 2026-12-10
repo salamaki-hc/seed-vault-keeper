@@ -23,7 +23,7 @@ The side panel lists every seed, grouped by patch type, with what you have and w
 <img src="docs/images/side-panel.png" alt="The side panel" width="280" align="right">
 
 - **Pick the contracts you do.** Tick Easy, Medium and Hard to match the contracts you take on, and every keep amount is set for you. Skip a tier and the seeds only that tier needs go back to being free to plant.
-- **Fine-tune any seed.** Change how many to keep, and choose where the spares belong: `To bank` offers them for planting, `Vault` keeps every one for contracts.
+- **Fine-tune any seed.** Change how many to keep, and choose where the spares belong: `To bank` offers them for planting, `Vault` keeps every one for contracts. Changed a keep amount by mistake? Click the reset arrow (↺) next to it to put back the default.
 - **Works from anywhere.** The panel remembers your vault from the last time you opened it, so you can plan a farm run from the bank or the login screen.
 
 <br clear="right">

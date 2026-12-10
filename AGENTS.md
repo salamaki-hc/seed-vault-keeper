@@ -39,10 +39,10 @@ These came from the original design work. The specs and plans themselves were no
   - An item in no ticked tier goes to the bank with a keep of 0.
   - Then multiply by seeds per planting (3 for allotments and snape grass).
 - **No per-item exceptions.** Ranarr was once fixed at 5 and Limpwurt at 20. Both now follow the formula, because a safe stockpile matters more than planting a few seeds early.
-- **Contract tier checkboxes** live in the side panel, not on the RuneLite settings page, so that a change can show a warning first. Changing a tier rebuilds the whole keep-amounts text from the formula and clears hand edits, after a Yes/No warning. They are stored as hidden config items.
+- **Contract tier checkboxes** live in the side panel, not on the RuneLite settings page, so that a change can show a warning first. Changing a tier rebuilds the whole keep-amounts text from the formula and clears hand edits, after a Yes/No warning. They are stored as hidden config items. To undo one item's hand edit, its row shows a reset arrow button while its keep differs from the default for the ticked tiers. It restores only the keep, not the mode, and asks for no confirmation since it touches one value.
 - **No other plugin is needed.** The vault is remembered per RuneScape account (RS profile config: `vault`, `vaultSeenAt`, `farmingLevel`), so the panel works from anywhere once the vault has been opened once. Seed Vault Memory is not a dependency.
 - **Display choices:** a red outline on short slots was removed, because the `-N` badge says it better. The single badge toggle was split into "Show spare badges" and "Show missing badges".
-- **Icons are original pixel art:** a terracotta pot with a red flower. The 16×16 sidebar icon is in `src/main/resources/`. The Hub `icon.png` is that same icon scaled up 3× with nearest neighbour to 48×48, then centred in 48×72. Only the README screenshots in `docs/images/` come from the game.
+- **Icons are original pixel art:** a terracotta pot with a red flower. The 16×16 sidebar icon is in `src/main/resources/`. The Hub `icon.png` is that same icon scaled up 3× with nearest neighbour to 48×48, then centred in 48×72. The 10×10 reset arrow, `reset.png` next to it, is drawn in white and tinted in code. Only the README screenshots in `docs/images/` come from the game.
 
 ## Config compatibility
 
