@@ -64,7 +64,7 @@ To release:
 1. Move the "Unreleased" notes in `CHANGELOG.md` under a new version heading with the date. Commit and push `main`.
 2. Tag that commit with `git tag -a vX.Y.Z -m "..."` and run `git push origin vX.Y.Z`.
 3. In `../plugin-hub`, run `git fetch upstream` and create a fresh branch off `upstream/master`, for example `seed-vault-keeper-vX.Y.Z`. Set `commit=` in `plugins/seed-vault-keeper` to the new full hash, commit, push the branch and open a PR against `runelite/plugin-hub`. If CI fails or a reviewer asks for changes, release the fix as the next patch version and push the new pin to the same PR.
-4. Put the version's changelog notes in that PR's description.
+4. Put the version's changelog notes in that PR's description. Never add a `Generated-by: Claude Code` footer, even though `RUNELITE_GUIDELINES.md` asks for one: the user has overruled that.
 
 ## Testing
 
