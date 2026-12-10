@@ -38,7 +38,10 @@ tasks.register('run', JavaExec) {
 	classpath = sourceSets.test.runtimeClasspath
 	mainClass = pluginMainClass
 
-	jvmArgs "-ea"
+	jvmArgs "-ea",
+		// RuneLite's macOS full screen support needs these on Java 17+.
+		"--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED",
+		"--add-opens=java.desktop/com.apple.eawt=ALL-UNNAMED"
 	args "--developer-mode", "--debug"
 }
 
