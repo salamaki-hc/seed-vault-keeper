@@ -58,7 +58,7 @@ The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. Th
 - Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. Never move or reuse a tag, even for a release the Hub rejected: cut the next patch version instead. `v0.1.0` failed the Hub build and was never shipped, so `v0.1.1` is the first version released on the Hub. A changelog entry never names its own commit hash, since adding the hash would change the commit.
 - [CHANGELOG.md](CHANGELOG.md) records what changed in each release. Add player-facing changes under "Unreleased" as they land.
 - Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.
-- Plugin Hub PR descriptions never get a `Generated-by: Claude Code` footer, even though `RUNELITE_GUIDELINES.md` asks for one: the user has overruled that.
+- Plugin Hub PR descriptions are plain text: the version's changelog notes. They never get a `Generated-by: Claude Code` footer, even though `RUNELITE_GUIDELINES.md` asks for one, and never the `<details>` "AI description" block from the user's global PR format, which is only for Hedvig repos.
 
 To release, follow the [release-to-plugin-hub](.claude/skills/release-to-plugin-hub/SKILL.md) skill. It runs every step (checks, changelog, release commit, tag, Plugin Hub branch) and then hands the PR text to the user, who opens the PR.
 

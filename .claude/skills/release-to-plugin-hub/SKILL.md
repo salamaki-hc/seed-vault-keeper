@@ -71,18 +71,7 @@ For a new PR, give:
 
 - The link `https://github.com/salamaki-hc/plugin-hub/pull/new/<branch>`, noting the base must be `runelite/plugin-hub` `master`.
 - The title `Update Seed Vault Keeper to X.Y.Z`.
-- The description in a code block, in this exact shape: two blank lines for the user's own summary, then the collapsed block holding the version's changelog notes in a sentence or two (at most 1000 characters). Never add a `Generated-by` footer, even though `RUNELITE_GUIDELINES.md` asks for one.
-
-```
-
-
-
-<details><summary>🤖 AI description</summary>
-
-<the changelog notes for X.Y.Z>
-
-</details>
-```
+- The description in a code block: the version's changelog notes as plain text, in a sentence or two. No reserved summary space, no collapsed `<details>` block and no `Generated-by` footer: the PR format in the user's global instructions is for Hedvig repos only, and `RUNELITE_GUIDELINES.md`'s footer was overruled.
 
 Then end with one question: whether anything should change before they open the PR.
 
