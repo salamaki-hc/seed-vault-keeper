@@ -54,6 +54,7 @@ The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. Th
 
 - `runelite-plugin.properties` must have `build=standard`, or the Hub build fails with `"build" must be set`. Standard mode replaces our `build.gradle` and `settings.gradle` with the Hub's own, so any change to those files has no effect on the Hub build.
 - There is no `version=` in `runelite-plugin.properties` and none in `build.gradle`. The Hub then uses the commit as the version.
+- Never create GitHub releases. An annotated tag is the whole release.
 - Each release gets an annotated tag `vX.Y.Z` on the exact commit sent to the Hub. A tag only labels a commit, so tagging never changes what the Hub builds. Never move or reuse a tag, even for a release the Hub rejected: cut the next patch version instead. `v0.1.0` failed the Hub build and was never shipped, so `v0.1.1` is the first version released on the Hub. A changelog entry never names its own commit hash, since adding the hash would change the commit.
 - [CHANGELOG.md](CHANGELOG.md) records what changed in each release. Add player-facing changes under "Unreleased" as they land.
 - Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.

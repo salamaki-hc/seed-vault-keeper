@@ -6,6 +6,10 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 - Nothing yet.
 
+## 0.1.2, 10 December 2026
+
+- Slot badges no longer draw on top of the lock settings popup and other windows that open over the seed vault.
+
 ## 0.1.1, 9 December 2026
 
 First release on the Plugin Hub ([runelite/plugin-hub#22139](https://github.com/runelite/plugin-hub/pull/22139), merged 10 December 2026), with everything listed under 0.1.0.

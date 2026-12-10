@@ -35,7 +35,10 @@ class SeedVaultSlotOverlay extends Overlay
 		this.plugin = plugin;
 		this.config = config;
 		setPosition(OverlayPosition.DYNAMIC);
-		setLayer(OverlayLayer.ABOVE_WIDGETS);
+		// Draw right after the slot list, so the game's later widgets, such as the
+		// lock settings popup, cover the badges instead of the badges covering them.
+		setLayer(OverlayLayer.MANUAL);
+		drawAfterLayer(InterfaceID.SeedVault.OBJ_LIST);
 	}
 
 	@Override
