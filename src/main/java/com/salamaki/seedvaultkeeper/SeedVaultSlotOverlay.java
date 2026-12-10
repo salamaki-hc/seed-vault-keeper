@@ -15,7 +15,13 @@ import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
 
-/** Draws a green "+N" badge for spares and a red "-N" badge for missing seeds on seed vault slots. */
+/**
+ * Draws a green "+N" badge for spares and a red "-N" badge for missing seeds on seed vault slots.
+ * <p>
+ * Drawn after the whole seed vault, so item sprites never cover the badges: a layer hook inside
+ * the vault drew them under the sprites. That also puts them over the lock settings popup, so
+ * they are skipped while its window shows.
+ */
 class SeedVaultSlotOverlay extends Overlay
 {
 	private static final Color SPARE = new Color(0, 255, 0);
@@ -35,10 +41,8 @@ class SeedVaultSlotOverlay extends Overlay
 		this.plugin = plugin;
 		this.config = config;
 		setPosition(OverlayPosition.DYNAMIC);
-		// Draw right after the slot list, so the game's later widgets, such as the
-		// lock settings popup, cover the badges instead of the badges covering them.
 		setLayer(OverlayLayer.MANUAL);
-		drawAfterLayer(InterfaceID.SeedVault.OBJ_LIST);
+		drawAfterInterface(InterfaceID.SEED_VAULT);
 	}
 
 	@Override
@@ -51,7 +55,7 @@ class SeedVaultSlotOverlay extends Overlay
 			return null;
 		}
 		Widget list = client.getWidget(InterfaceID.SeedVault.OBJ_LIST);
-		if (list == null || list.isHidden())
+		if (list == null || list.isHidden() || lockPopupShowing())
 		{
 			return null;
 		}
@@ -67,6 +71,16 @@ class SeedVaultSlotOverlay extends Overlay
 
 		g.setClip(oldClip);
 		return null;
+	}
+
+	/**
+	 * Whether the lock settings popup is on screen. Its window is hidden the moment Done is
+	 * clicked, while the popup interface itself stays attached until the next game tick.
+	 */
+	private boolean lockPopupShowing()
+	{
+		Widget window = client.getWidget(InterfaceID.BankSideLocks.WINDOW);
+		return window != null && !window.isHidden();
 	}
 
 	/**

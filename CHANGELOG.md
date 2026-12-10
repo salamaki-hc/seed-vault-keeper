@@ -5,6 +5,7 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 ## Unreleased
 
 - A seed whose keep amount you changed shows a reset arrow next to it in the side panel, which puts back the default keep for the contracts you do without touching your other changes.
+- Seed icons no longer cover part of the slot badges, a side effect of the 0.1.2 popup fix.
 
 ## 0.1.2, 10 December 2026
 
