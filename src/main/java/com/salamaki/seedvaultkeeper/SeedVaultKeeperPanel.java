@@ -66,6 +66,10 @@ class SeedVaultKeeperPanel extends PluginPanel
 	private final JLabel belowLabel = small(RED);
 	private final Map<TrackedItem, Row> rows = new EnumMap<>(TrackedItem.class);
 	private final Map<ContractTier, JCheckBox> tierBoxes = new EnumMap<>(ContractTier.class);
+	private final JCheckBox levelModesBox = new JCheckBox("Pick modes by Farming level");
+
+	/** True while modes come from the Farming level, so the mode buttons are locked. */
+	private boolean levelModes;
 
 	/** True while update() sets values, so the edit listeners ignore those changes. */
 	private boolean updating;
@@ -75,6 +79,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 	{
 		this.plugin = plugin;
 		this.itemManager = itemManager;
+		this.levelModes = plugin.levelModes();
 
 		getScrollPane().getVerticalScrollBar().setUnitIncrement(16);
 		setLayout(new BorderLayout());
@@ -204,8 +209,17 @@ class SeedVaultKeeperPanel extends PluginPanel
 		panel.add(title);
 		panel.add(seenLabel);
 		panel.add(counts);
+		levelModesBox.setSelected(levelModes);
+		levelModesBox.setFont(FontManager.getRunescapeSmallFont());
+		levelModesBox.setForeground(ColorScheme.LIGHT_GRAY_COLOR);
+		levelModesBox.setOpaque(false);
+		levelModesBox.setFocusPainted(false);
+		levelModesBox.setToolTipText("Vault or To bank is chosen from your Farming level and updates when you level up. Keep amounts stay yours.");
+		levelModesBox.addActionListener(e -> plugin.setLevelModes(levelModesBox.isSelected()));
+
 		panel.add(tiersLabel);
 		panel.add(tiers);
+		panel.add(levelModesBox);
 		return panel;
 	}
 
@@ -221,6 +235,15 @@ class SeedVaultKeeperPanel extends PluginPanel
 	/** Shows whether modes are picked from the Farming level. Must be called on the Swing thread. */
 	void showLevelModes(boolean on)
 	{
+		levelModes = on;
+		levelModesBox.setSelected(on);
+		for (Row row : rows.values())
+		{
+			if (row.shownMode != null)
+			{
+				row.paintMode(row.shownMode);
+			}
+		}
 	}
 
 	private void confirmTierChange(JCheckBox changed)
@@ -446,13 +469,13 @@ class SeedVaultKeeperPanel extends PluginPanel
 			if (value != shownKeep)
 			{
 				shownKeep = value;
-				plugin.updateSetting(item, new ItemSetting(shownMode, value));
+				plugin.updateKeep(item, value);
 			}
 		}
 
 		private void toggleMode()
 		{
-			if (updating || shownMode == null)
+			if (updating || shownMode == null || levelModes)
 			{
 				return;
 			}
@@ -466,8 +489,16 @@ class SeedVaultKeeperPanel extends PluginPanel
 			shownMode = value;
 			boolean contracts = value == ItemMode.CONTRACT_ONLY;
 			mode.setText(contracts ? VAULT_ONLY : TO_BANK);
-			mode.setForeground(contracts ? ColorScheme.BRAND_ORANGE : GREEN);
 			mode.setBackground(ColorScheme.DARK_GRAY_COLOR);
+			mode.setEnabled(!levelModes);
+			mode.setCursor(Cursor.getPredefinedCursor(levelModes ? Cursor.DEFAULT_CURSOR : Cursor.HAND_CURSOR));
+			if (levelModes)
+			{
+				mode.setForeground(MUTED);
+				mode.setToolTipText("Picked from your Farming level. Turn off \"Pick modes by Farming level\" to choose it yourself.");
+				return;
+			}
+			mode.setForeground(contracts ? ColorScheme.BRAND_ORANGE : GREEN);
 			mode.setToolTipText(contracts
 				? "Stays in the vault for Farming Guild contracts: never offered to the bank. Click to send spares to the bank."
 				: "Spares above the keep amount go to the bank. Click to keep this item for contracts only.");
