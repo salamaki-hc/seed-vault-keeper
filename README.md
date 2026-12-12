@@ -24,6 +24,7 @@ The side panel lists every seed, grouped by patch type, with what you have and w
 
 - **Pick the contracts you do.** Tick Easy, Medium and Hard to match the contracts you take on, and every keep amount is set for you. Skip a tier and the seeds only that tier needs go back to being free to plant.
 - **Fine-tune any seed.** Change how many to keep, and choose where the spares belong: `To bank` offers them for planting, `Vault` keeps every one for contracts. Changed a keep amount by mistake? Click the reset arrow (↺) next to it to put back the default.
+- **Or let your level decide.** Tick "Pick modes by Farming level" and each seed's `To bank` or `Vault` is chosen for an ironman at your level: the best fruit trees, every herb from Ranarr up, and the secondaries you need. It updates as you level up, and your keep amounts stay as you set them.
 - **Works from anywhere.** The panel remembers your vault from the last time you opened it, so you can plan a farm run from the bank or the login screen.
 
 <br clear="right">
