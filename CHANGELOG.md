@@ -4,9 +4,9 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 ## Unreleased
 
+- New "Pick modes by Farming level" toggle in the side panel, off by default. While it is on, each seed's `To bank` or `Vault` is picked for an ironman at your Farming level: the best fruit trees for your level, every herb from Ranarr up, and secondaries like Limpwurt, Whiteberry and Potato cactus. It updates as you level up, and your keep amounts stay as you set them. Turning it off brings back the modes you chose.
 - A seed whose keep amount you changed shows a reset arrow next to it in the side panel, which puts back the default keep for the contracts you do without touching your other changes.
 - Seed icons no longer cover part of the slot badges, a side effect of the 0.1.2 popup fix.
-- New "Pick modes by Farming level" toggle in the side panel. While it is on, each seed's `To bank` or `Vault` is picked for an ironman at your Farming level and updates as you level up. Keep amounts stay as you set them.
 
 ## 0.1.2, 10 December 2026
 
