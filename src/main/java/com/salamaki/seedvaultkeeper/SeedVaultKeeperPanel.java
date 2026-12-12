@@ -218,6 +218,11 @@ class SeedVaultKeeperPanel extends PluginPanel
 		}
 	}
 
+	/** Shows whether modes are picked from the Farming level. Must be called on the Swing thread. */
+	void showLevelModes(boolean on)
+	{
+	}
+
 	private void confirmTierChange(JCheckBox changed)
 	{
 		int answer = JOptionPane.showConfirmDialog(this,

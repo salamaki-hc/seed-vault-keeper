@@ -170,6 +170,26 @@ public class SeedVaultKeeperPlugin extends Plugin
 		updateSetting(item, new ItemSetting(mode, item.defaultKeep(ticked)));
 	}
 
+	/** Called by the side panel when the player changes one item's keep amount: the item's mode in the text stays as it is. */
+	void updateKeep(TrackedItem item, int keep)
+	{
+		Map<TrackedItem, ItemSetting> edited = KeepSettings.parse(config.keepAmounts(), tickedTiers());
+		edited.put(item, new ItemSetting(edited.get(item).getMode(), keep));
+		writeKeepAmounts(edited);
+	}
+
+	/** Whether modes are picked from the Farming level instead of the keep-amounts text. */
+	boolean levelModes()
+	{
+		return config.levelModes();
+	}
+
+	/** Called by the side panel's toggle. Changes nothing in the keep-amounts text. */
+	void setLevelModes(boolean on)
+	{
+		configManager.setConfiguration(SeedVaultKeeperConfig.GROUP, SeedVaultKeeperConfig.LEVEL_MODES, on);
+	}
+
 	/** Called by the side panel's reset button: restores the defaults for the ticked contract tiers. */
 	void resetSettings()
 	{
@@ -272,6 +292,18 @@ public class SeedVaultKeeperPlugin extends Plugin
 				}
 			});
 		}
+		else if (SeedVaultKeeperConfig.LEVEL_MODES.equals(event.getKey()))
+		{
+			clientThread.invoke(this::recompute);
+			boolean on = config.levelModes();
+			SwingUtilities.invokeLater(() ->
+			{
+				if (panel != null)
+				{
+					panel.showLevelModes(on);
+				}
+			});
+		}
 		else if (SeedVaultKeeperConfig.SHOW_SIDEBAR_BUTTON.equals(event.getKey()))
 		{
 			SwingUtilities.invokeLater(() ->
@@ -324,7 +356,8 @@ public class SeedVaultKeeperPlugin extends Plugin
 		{
 			return;
 		}
-		WithdrawalPlan next = WithdrawalCalculator.calculate(vault, settings, farmingLevel);
+		Map<TrackedItem, ItemSetting> effective = config.levelModes() ? LevelModes.apply(settings, farmingLevel) : settings;
+		WithdrawalPlan next = WithdrawalCalculator.calculate(vault, effective, farmingLevel);
 		plan = next;
 		Map<Integer, Integer> vaultCopy = vault;
 		long seenAt = vaultSeenAt;

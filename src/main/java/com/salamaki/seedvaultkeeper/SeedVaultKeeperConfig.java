@@ -13,6 +13,7 @@ public interface SeedVaultKeeperConfig extends Config
 	String CONTRACT_EASY = "contractEasy";
 	String CONTRACT_MEDIUM = "contractMedium";
 	String CONTRACT_HARD = "contractHard";
+	String LEVEL_MODES = "levelModes";
 
 	@ConfigItem(
 		position = 0,
@@ -104,5 +105,17 @@ public interface SeedVaultKeeperConfig extends Config
 	default boolean contractHard()
 	{
 		return true;
+	}
+
+	@ConfigItem(
+		position = 13,
+		keyName = LEVEL_MODES,
+		name = "Pick modes by level",
+		description = "Set from the side panel: choose Vault or To bank from your Farming level",
+		hidden = true
+	)
+	default boolean levelModes()
+	{
+		return false;
 	}
 }
