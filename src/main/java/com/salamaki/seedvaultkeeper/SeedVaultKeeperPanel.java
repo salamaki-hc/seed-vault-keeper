@@ -157,6 +157,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 		{
 			for (Map.Entry<TrackedItem, Row> entry : rows.entrySet())
 			{
+				entry.getValue().tierPips.showTicked(ticked);
 				WithdrawalPlan.ItemStatus status = plan.getStatusByItem().get(entry.getKey());
 				if (status != null)
 				{
@@ -229,6 +230,10 @@ class SeedVaultKeeperPanel extends PluginPanel
 		for (Map.Entry<ContractTier, JCheckBox> entry : tierBoxes.entrySet())
 		{
 			entry.getValue().setSelected(ticked.contains(entry.getKey()));
+		}
+		for (Row row : rows.values())
+		{
+			row.tierPips.showTicked(ticked);
 		}
 	}
 
@@ -357,6 +362,7 @@ class SeedVaultKeeperPanel extends PluginPanel
 		private final JTextField keep = new JTextField(4);
 		private final JButton mode = new JButton();
 		private final JButton resetKeep = new JButton(RESET_ICON);
+		private final TierPips tierPips;
 		private ItemMode shownMode;
 		private int shownKeep = -1;
 		private int iconId = -1;
@@ -364,7 +370,8 @@ class SeedVaultKeeperPanel extends PluginPanel
 		Row(TrackedItem item)
 		{
 			this.item = item;
-			setLayout(new BorderLayout(0, 2));
+			this.tierPips = new TierPips(item.getTiers());
+			setLayout(new BorderLayout(6, 0));
 			setBackground(ColorScheme.DARKER_GRAY_COLOR);
 			setBorder(new EmptyBorder(4, 6, 4, 6));
 
@@ -437,13 +444,24 @@ class SeedVaultKeeperPanel extends PluginPanel
 			info.add(nameLine);
 			info.add(vaultCount);
 
-			JPanel top = new JPanel(new BorderLayout(6, 0));
-			top.setOpaque(false);
-			top.add(icon, BorderLayout.WEST);
-			top.add(info, BorderLayout.CENTER);
+			// The icon column runs the full height of the row, so the pips sit in the space under the icon.
+			JPanel iconColumn = new JPanel();
+			iconColumn.setLayout(new BoxLayout(iconColumn, BoxLayout.Y_AXIS));
+			iconColumn.setOpaque(false);
+			icon.setAlignmentX(CENTER_ALIGNMENT);
+			icon.setMaximumSize(icon.getPreferredSize());
+			tierPips.setAlignmentX(CENTER_ALIGNMENT);
+			iconColumn.add(icon);
+			iconColumn.add(Box.createVerticalStrut(2));
+			iconColumn.add(tierPips);
 
-			add(top, BorderLayout.CENTER);
-			add(controls, BorderLayout.SOUTH);
+			JPanel right = new JPanel(new BorderLayout(0, 2));
+			right.setOpaque(false);
+			right.add(info, BorderLayout.CENTER);
+			right.add(controls, BorderLayout.SOUTH);
+
+			add(iconColumn, BorderLayout.WEST);
+			add(right, BorderLayout.CENTER);
 		}
 
 		@Override

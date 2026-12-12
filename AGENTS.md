@@ -12,7 +12,7 @@ A RuneLite Plugin Hub plugin that keeps a stockpile of seeds in the seed vault f
 
 - While the vault is open, each slot gets a green `+N` (spare, can go to the bank) or a red `-N` (short of the keep amount).
 - A "Below keep" overlay lists every tracked item under its keep amount, including items with 0 in the vault, which have no slot to badge.
-- A side panel lists every tracked item by group, with its vault count, keep amount and mode, plus Easy, Medium and Hard contract tier checkboxes.
+- A side panel lists every tracked item by group, with its vault count, keep amount and mode, and E, M and H tier pips under its icon, plus Easy, Medium and Hard contract tier checkboxes.
 
 ## Code map
 
@@ -22,6 +22,7 @@ All under `src/main/java/com/salamaki/seedvaultkeeper/`.
 - `KeepSettings`: parses and formats the keep-amounts text (`name = keep`, or `name = contract keep` for the Vault mode). This text is the single source of truth for keep amounts and modes.
 - `WithdrawalCalculator`: pure logic, from vault quantities, settings and Farming level to a `WithdrawalPlan` (badges and shortfalls). It has no client dependency, so it is unit tested directly.
 - `LevelModes`: pure logic, the "Pick modes by Farming level" rule from item and level to a mode. Also unit tested directly.
+- `TierPips` paints a row's E, M and H contract tier boxes.
 - `SeedVaultSlotOverlay` draws the badges, `BelowKeepOverlay` the list, and `SeedVaultKeeperPanel` the side panel.
 - `VaultSnapshot` encodes the last-seen vault as `id:qty,...` for saving per RuneScape account.
 - `SeedVaultKeeperPlugin` wires it all up: it reads the vault container, saves the snapshot, recomputes the plan and pushes it to the panel.
@@ -43,7 +44,7 @@ These came from the original design work. The specs and plans themselves were no
 - **Contract tier checkboxes** live in the side panel, not on the RuneLite settings page, so that a change can show a warning first. Changing a tier rebuilds the whole keep-amounts text from the formula and clears hand edits, after a Yes/No warning. They are stored as hidden config items. To undo one item's hand edit, its row shows a reset arrow button while its keep differs from the default for the ticked tiers. It restores only the keep, not the mode, and asks for no confirmation since it touches one value.
 - **No other plugin is needed.** The vault is remembered per RuneScape account (RS profile config: `vault`, `vaultSeenAt`, `farmingLevel`), so the panel works from anywhere once the vault has been opened once. Seed Vault Memory is not a dependency.
 - **Level-based modes** (side panel toggle, off by default, hidden config key `levelModes`): while it is on, each item's mode is picked from the real Farming level when the plan is worked out, and follows level-ups. It never writes the keep-amounts text, so turning it off brings back the text's modes, and keep amounts always come from the text. An unknown level (0) falls back to the text. The measure is ironman usefulness, never GP: fruit trees by XP, with a window that grows with level (Orange and Curry below 51; Curry, Pineapple to 56; plus Papaya to 67; Pineapple, Papaya, Palm to 80; plus Dragonfruit from 81). Herbs from Ranarr up go to the bank and the four low herbs stay in the vault. Teak goes to the bank until 55, Mahogany and Calquat always. The secondaries Snape grass, Limpwurt (super strength), Whiteberry (super defence) and Potato cactus (magic potion) go to the bank. Everything else stays in the vault. Keep edits in the panel save only the amount, so a level-picked mode is never written into the text.
-- **Display choices:** a red outline on short slots was removed, because the `-N` badge says it better. The single badge toggle was split into "Show spare badges" and "Show missing badges".
+- **Display choices:** a red outline on short slots was removed, because the `-N` badge says it better. The single badge toggle was split into "Show spare badges" and "Show missing badges". Tier pips are green, yellow and red for E, M and H, with letters so colour is never the only cue: filled for a ticked tier, a dark tint of the same hue for an unticked one (an outline ran into the letter at 11px). Letters are centred on the glyph's visual bounds, because pixel bounds are in device pixels and land wrong on a HiDPI screen, and a faint empty box for a tier the item is not in, so the columns line up down the list.
 - **Icons are original pixel art:** a terracotta pot with a red flower. The 16×16 sidebar icon is in `src/main/resources/`. The Hub `icon.png` is that same icon scaled up 3× with nearest neighbour to 48×48, then centred in 48×72. The 10×10 reset arrow, `reset.png` next to it, is drawn in white and tinted in code. Only the README screenshots in `docs/images/` come from the game.
 
 ## Config compatibility
