@@ -4,7 +4,7 @@ This file is ours: keep it current as the project changes.
 
 [RUNELITE_GUIDELINES.md](RUNELITE_GUIDELINES.md) holds the RuneLite plugin template's own agent guidelines, copied verbatim. Follow them, but never edit that file. If upstream changes, replace it whole with the new upstream copy.
 
-The workspace rules in `../AGENTS.md` (git account, no `gh`) also apply.
+The workspace rules in `../../AGENTS.md` (git account, `gh` only through the salamaki-hc config) also apply.
 
 ## What the plugin does
 
@@ -63,7 +63,7 @@ The Plugin Hub builds from a pinned commit, not from tags or GitHub releases. Th
 - Commits on `main` after a release do not reach players until the pin is updated, so docs-only commits need no release.
 - Plugin Hub PR descriptions are plain text: the version's changelog notes. They never get a `Generated-by: Claude Code` footer, even though `RUNELITE_GUIDELINES.md` asks for one, and never the `<details>` "AI description" block from the user's global PR format, which is only for Hedvig repos.
 
-To release, follow the [release-to-plugin-hub](.claude/skills/release-to-plugin-hub/SKILL.md) skill. It runs every step (checks, changelog, release commit, tag, Plugin Hub branch) and then hands the PR text to the user, who opens the PR.
+To release, follow the [release-to-plugin-hub](.claude/skills/release-to-plugin-hub/SKILL.md) skill. It runs every step (checks, changelog, release commit, tag, Plugin Hub branch) and then opens the Plugin Hub PR as salamaki-hc, ready for review.
 
 ## Testing
 

@@ -5,7 +5,7 @@ description: Release a new version of Seed Vault Keeper to the RuneLite Plugin H
 
 # Release to the Plugin Hub
 
-Run every step below without stopping to ask. Stop early only when a check in step 1 fails: then say which check failed and why, and change nothing. At the end, hand over the PR text and ask the one question in step 6.
+Run every step below without stopping to ask. Stop early only when a check in step 1 fails: then say which check failed and why, and change nothing. At the end, open the Plugin Hub PR (step 6) and report it.
 
 The user starts a release only after testing the change in game, so asking for one counts as that confirmation. Do not ask them to test again.
 
@@ -63,16 +63,27 @@ commit=<full 40-character hash>
 
 Check that `git diff upstream/master --stat` (or the diff against the branch's previous commit, for a fix) touches only that file. Commit as `update seed-vault-keeper to X.Y.Z` and push the branch to `origin` with `-u`.
 
-## 6. Hand over and ask
+## 6. Open the PR
 
-This workspace never uses `gh`, so the user opens the PR. A pushed fix to an open PR's branch needs no new PR: say that the existing PR updates and CI re-runs.
+A pushed fix to an open PR's branch needs no new PR: say that the existing PR updated and CI re-runs, and stop.
 
-For a new PR, give:
+For a new PR, open it as `salamaki-hc`, never with plain `gh` (that is the user's work login). First check the login:
 
-- The link `https://github.com/salamaki-hc/plugin-hub/pull/new/<branch>`, noting the base must be `runelite/plugin-hub` `master`.
-- The title `Update Seed Vault Keeper to X.Y.Z`.
-- The description in a code block: the version's changelog notes as plain text, in a sentence or two. No reserved summary space, no collapsed `<details>` block and no `Generated-by` footer: the PR format in the user's global instructions is for Hedvig repos only, and `RUNELITE_GUIDELINES.md`'s footer was overruled.
+```bash
+GH_CONFIG_DIR=~/.config/gh-salamaki gh api user --jq .login
+```
 
-Then end with one question: whether anything should change before they open the PR.
+Go on only if it prints `salamaki-hc`. Otherwise stop and give the user the link `https://github.com/salamaki-hc/plugin-hub/pull/new/<branch>` with the title and description below.
+
+```bash
+GH_CONFIG_DIR=~/.config/gh-salamaki gh pr create -R runelite/plugin-hub --base master \
+  --head salamaki-hc:seed-vault-keeper-vX.Y.Z \
+  --title "Update Seed Vault Keeper to X.Y.Z" --body "<description>"
+```
+
+- Ready for review, never `--draft`: OSRS PRs are not drafts.
+- The description is the version's changelog notes as plain text, in a sentence or two, in salamaki-hc's own voice. No reserved summary space, no collapsed `<details>` block, no `Generated-by` footer and nothing saying it was AI-written: the global PR format does not apply to salamaki-hc, and `RUNELITE_GUIDELINES.md`'s footer was overruled.
+
+Then report the PR link. Do not poll its CI.
 
 If the Hub's CI fails or a reviewer asks for changes later, fix it on `main` and run this skill again as a fix for the open PR.
