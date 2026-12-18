@@ -43,6 +43,7 @@ public class SeedVaultKeeperPlugin extends Plugin
 {
 	private static final String VAULT_KEY = "vault";
 	private static final String VAULT_SEEN_AT_KEY = "vaultSeenAt";
+	private static final String PLANTABLE_KEY = "plantable";
 	private static final String FARMING_LEVEL_KEY = "farmingLevel";
 
 	@Inject
@@ -358,6 +359,7 @@ public class SeedVaultKeeperPlugin extends Plugin
 		}
 		Map<TrackedItem, ItemSetting> effective = config.levelModes() ? LevelModes.apply(settings, farmingLevel) : settings;
 		WithdrawalPlan next = WithdrawalCalculator.calculate(vault, effective, farmingLevel);
+		publishPlantable(effective);
 		plan = next;
 		Map<Integer, Integer> vaultCopy = vault;
 		long seenAt = vaultSeenAt;
@@ -367,5 +369,15 @@ public class SeedVaultKeeperPlugin extends Plugin
 			SwingUtilities.invokeLater(() -> target.update(next, vaultCopy, seenAt));
 		}
 		log.debug("Seed vault plan: {} badges, {} below keep", next.getWithdrawByItemId().size(), next.getShortfalls().size());
+	}
+
+	/** Tells other plugins which seeds are worth planting. Written only when it changes. */
+	private void publishPlantable(Map<TrackedItem, ItemSetting> effective)
+	{
+		String encoded = PlantableSet.encode(PlantableSet.compute(effective, farmingLevel));
+		if (!encoded.equals(configManager.getRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, PLANTABLE_KEY)))
+		{
+			configManager.setRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, PLANTABLE_KEY, encoded);
+		}
 	}
 }
