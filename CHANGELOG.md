@@ -4,7 +4,11 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 ## Unreleased
 
-- Publish the seeds worth planting (`To bank` and at or below your Farming level) for Farm Run Planner to read.
+- Nothing yet.
+
+## 0.2.1, 19 December 2026
+
+- Shares which seeds are worth planting at your Farming level, so Farm Run Planner can suggest them.
 
 ## 0.2.0, 17 December 2026
 
