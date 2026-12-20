@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 
 /**
  * The seed and sapling ids worth planting now: items in "To bank" mode that the player's Farming level can plant.
- * Published for other plugins (Farm Run Planner) as RS profile config {@code seedvaultkeeper.plantable}.
+ * Published for other plugins (Farming Run Guide) as RS profile config {@code seedvaultkeeper.plantable}.
  */
 final class PlantableSet
 {

@@ -8,7 +8,7 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 ## 0.2.1, 19 December 2026
 
-- Shares which seeds are worth planting at your Farming level, so Farm Run Planner can suggest them.
+- Shares which seeds are worth planting at your Farming level, so Farming Run Guide can suggest them.
 
 ## 0.2.0, 17 December 2026
 
