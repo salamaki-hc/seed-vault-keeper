@@ -6,6 +6,10 @@ Each version is a git tag on the commit that was sent to the RuneLite Plugin Hub
 
 - Nothing yet.
 
+## 0.2.2, 26 December 2026
+
+- Also shares which seeds it tracks, so Guided Farm Runs no longer holds back seeds it doesn't cover, like hops.
+
 ## 0.2.1, 19 December 2026
 
 - Shares which seeds are worth planting at your Farming level, so Farming Run Guide can suggest them.

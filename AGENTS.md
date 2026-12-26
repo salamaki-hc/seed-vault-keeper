@@ -24,7 +24,7 @@ All under `src/main/java/com/salamaki/seedvaultkeeper/`.
 - `LevelModes`: pure logic, the "Pick modes by Farming level" rule from item and level to a mode. Also unit tested directly.
 - `TierPips` paints a row's E, M and H contract tier boxes.
 - `SeedVaultSlotOverlay` draws the badges, `BelowKeepOverlay` the list, and `SeedVaultKeeperPanel` the side panel.
-- `PlantableSet`: pure logic, the seed and sapling IDs worth planting now (`To bank` mode, plantable at the real Farming level, or any level while it is unknown). The plugin writes it, comma-separated and ascending, to RS profile config `plantable` whenever it changes. Farming Run Guide reads that key, so never rename it or change its format without updating that plugin.
+- `PlantableSet`: pure logic, the seed and sapling IDs worth planting now (`To bank` mode, plantable at the real Farming level, or any level while it is unknown). The plugin writes it, comma-separated and ascending, to RS profile config `plantable` whenever it changes. Next to it, key `tracked` holds every seed and sapling ID in `TrackedItem`, whatever its mode, in the same format. Guided Farm Runs applies `plantable` only to the IDs in `tracked`, so a seed this plugin does not track (hops, for example) stays plantable there. Guided Farm Runs reads both keys, so never rename them or change their format without updating that plugin.
 - `VaultSnapshot` encodes the last-seen vault as `id:qty,...` for saving per RuneScape account.
 - `SeedVaultKeeperPlugin` wires it all up: it reads the vault container, saves the snapshot, recomputes the plan and pushes it to the panel.
 

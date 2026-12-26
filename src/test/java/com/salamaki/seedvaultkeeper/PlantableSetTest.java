@@ -8,6 +8,7 @@ import net.runelite.api.gameval.ItemID;
 import static com.salamaki.seedvaultkeeper.ItemMode.CONTRACT_ONLY;
 import static com.salamaki.seedvaultkeeper.ItemMode.WITHDRAWABLE;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
@@ -19,6 +20,20 @@ public class PlantableSetTest
 		SortedSet<Integer> set = PlantableSet.compute(Map.of(TrackedItem.PINEAPPLE, new ItemSetting(WITHDRAWABLE, 15)), 75);
 
 		assertEquals(new TreeSet<>(List.of(ItemID.PINEAPPLE_TREE_SEED, ItemID.PLANTPOT_PINEAPPLE_SAPLING)), set);
+	}
+
+	@Test
+	public void trackedCoversEveryModeButNotHops()
+	{
+		SortedSet<Integer> tracked = PlantableSet.tracked();
+
+		// Contract-only and to-bank seeds alike, seeds and saplings both.
+		assertTrue(tracked.contains(ItemID.IRIT_SEED));
+		assertTrue(tracked.contains(ItemID.RANARR_SEED));
+		assertTrue(tracked.contains(ItemID.PLANTPOT_PINEAPPLE_SAPLING));
+		// Hops are not contract seeds, so this plugin has no say over them.
+		assertFalse(tracked.contains(ItemID.BARLEY_SEED));
+		assertFalse(tracked.contains(ItemID.HAMMERSTONE_HOP_SEED));
 	}
 
 	@Test

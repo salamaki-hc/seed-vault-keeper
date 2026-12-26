@@ -44,6 +44,7 @@ public class SeedVaultKeeperPlugin extends Plugin
 	private static final String VAULT_KEY = "vault";
 	private static final String VAULT_SEEN_AT_KEY = "vaultSeenAt";
 	private static final String PLANTABLE_KEY = "plantable";
+	private static final String TRACKED_KEY = "tracked";
 	private static final String FARMING_LEVEL_KEY = "farmingLevel";
 
 	@Inject
@@ -371,13 +372,18 @@ public class SeedVaultKeeperPlugin extends Plugin
 		log.debug("Seed vault plan: {} badges, {} below keep", next.getWithdrawByItemId().size(), next.getShortfalls().size());
 	}
 
-	/** Tells other plugins which seeds are worth planting. Written only when it changes. */
+	/** Tells other plugins which seeds are worth planting, and which seeds that verdict covers. Written only when it changes. */
 	private void publishPlantable(Map<TrackedItem, ItemSetting> effective)
 	{
-		String encoded = PlantableSet.encode(PlantableSet.compute(effective, farmingLevel));
-		if (!encoded.equals(configManager.getRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, PLANTABLE_KEY)))
+		publish(TRACKED_KEY, PlantableSet.encode(PlantableSet.tracked()));
+		publish(PLANTABLE_KEY, PlantableSet.encode(PlantableSet.compute(effective, farmingLevel)));
+	}
+
+	private void publish(String key, String encoded)
+	{
+		if (!encoded.equals(configManager.getRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, key)))
 		{
-			configManager.setRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, PLANTABLE_KEY, encoded);
+			configManager.setRSProfileConfiguration(SeedVaultKeeperConfig.GROUP, key, encoded);
 		}
 	}
 }

@@ -7,7 +7,9 @@ import java.util.stream.Collectors;
 
 /**
  * The seed and sapling ids worth planting now: items in "To bank" mode that the player's Farming level can plant.
- * Published for other plugins (Farming Run Guide) as RS profile config {@code seedvaultkeeper.plantable}.
+ * Published for other plugins (Guided Farm Runs) as RS profile config {@code seedvaultkeeper.plantable}, next to
+ * {@code seedvaultkeeper.tracked}: every id this plugin has an opinion on. A seed missing from {@code tracked} is one
+ * this plugin knows nothing about (hops, say), not one it wants kept in the vault.
  */
 final class PlantableSet
 {
@@ -29,6 +31,20 @@ final class PlantableSet
 				}
 			}
 		});
+		return ids;
+	}
+
+	/** Every seed and sapling id this plugin tracks, whatever its mode. */
+	static SortedSet<Integer> tracked()
+	{
+		SortedSet<Integer> ids = new TreeSet<>();
+		for (TrackedItem item : TrackedItem.values())
+		{
+			for (int id : item.itemIds())
+			{
+				ids.add(id);
+			}
+		}
 		return ids;
 	}
 
